@@ -2377,14 +2377,14 @@ if (IS_HEADER) {
 	init();
 } else {
 	// Allow status to render, then preload assets and start app.
-	setLoadingStatus("正在点燃导火线");
+	setLoadingStatus("");
 	setTimeout(() => {
 		// 只加载 soundManager
 		var promises = [soundManager.preload()];
 
 		// 在 soundManager 加载完毕后调用 init
 		Promise.all(promises).then(init, (reason) => {
-			console.log("资源文件加载失败");
+			console.log("");
 			init();
 			return Promise.reject(reason);
 		});
